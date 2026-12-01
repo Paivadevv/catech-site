@@ -151,6 +151,8 @@ a:hover { text-decoration-thickness: 3px; }
 .masthead { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--rule); }
 .masthead__strip { border-bottom: 1px solid var(--soft-rule); overflow: hidden; max-height: 2.25rem; transition: max-height .25s ease, opacity .25s ease; }
 .masthead__strip .container { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; }
+.masthead__strip span { white-space: nowrap; }
+.masthead__strip span:first-child { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .masthead.is-scrolled .masthead__strip { max-height: 0; opacity: 0; border-color: transparent; }
 .masthead__bar { position: relative; display: flex; align-items: center; gap: .5rem; min-height: 3.5rem; }
 
