@@ -10,58 +10,51 @@ npx http-server -p 8080
 ```
 Conta de teste do login simulado [EXEMPLO]: `aluno@exemplo.com` / `Catech@2026`.
 
+## Identidade visual: "Jornal-laboratório" (+ toque de planta técnica)
+O site é lido como a edição de um jornal universitário técnico: papel, tinta e **uma só cor de assinatura (azul)**. O amarelo existe só como marca-texto atrás de palavras (sempre com texto escuro). Rótulos, datas e numeração de seção usam fonte mono, herança da "planta técnica".
+- **Tipografia:** Fraunces (serifa de contraste) nas manchetes, Inter no texto, JetBrains Mono nos rótulos. Fontes do Google Fonts, com fallback do sistema.
+- **Composição:** capa de jornal assimétrica; sumário numerado (01–06) no cabeçalho; cada seção tem estrutura própria (manifesto com letra capitular e notas de margem, reportagens de tamanhos diferentes, agenda tipográfica, "expediente" da diretoria, passos numerados).
+- **Mascote:** vira o "carimbo" circular do cabeçalho. Só existe PNG (640 px, fundo branco); uma versão vetorial melhoraria o uso em escala maior.
+- **Fotos:** não há fotos reais do CATECH. Os espaços são blocos hachurados marcados "foto a substituir" (nunca imagem fingindo ser registro). Para usar foto real: `<div class="duo" style="--ratio:4/5"><img src="assets/img/fotos/x.webp" alt="..." loading="lazy" width="800" height="1000"></div>` (o efeito duotom azul/tinta unifica fotos de celular).
+
 ## Estrutura
 ```
-index.html  login.html
-css/style.css          tokens (claro/escuro/alto contraste), base, componentes
+index.html  login.html  README.md  RESUMO.md
+css/style.css          tokens (claro/escuro/alto contraste), base, componentes, seções
 js/a11y.js             painel de acessibilidade + localStorage (roda no <head>)
-js/main.js             menu hambúrguer, formulário de contato
-js/carousel.js         carrossel do hero
-js/search.js           busca e filtro dos cartões
+js/main.js             menu em tela cheia (celular), cabeçalho que encolhe, sumário que marca a seção atual, revelação suave, formulário de contato
+js/carousel.js         carrossel "Destaques"
+js/search.js           busca e filtro (esconde seções sem resultado)
 js/login.js            login simulado
-assets/img/            logo-pato.png, placeholder-pato.svg, slide-1..3.svg
+assets/img/            logo-pato.png, placeholder-pato.svg, fotos/ (vazia, para fotos reais)
 ```
-Pendências de assets: `logo-catech.png` não foi fornecido (o nome "CATECH" é texto HTML); os slides são ilustrações SVG de exemplo – troque por fotos reais (WebP) mantendo `alt`, `width`, `height` e `loading="lazy"`.
 
-## Paleta e contraste (WCAG 2.2, razão calculada)
+## Contraste (WCAG 2.2, razões calculadas)
 Mínimo AA: 4,5:1 texto normal; 3:1 texto grande e componentes.
 
-| Tema | Par (texto / fundo) | Razão |
+| Tema | Par | Razão |
 |---|---|---|
-| Claro | #1A1A1A / #FFFFFF | 17,40 |
-| Claro | #475467 / #FFFFFF | 7,69 |
-| Claro | #475467 / #EEF3FA | 6,89 |
-| Claro | #0B52B8 / #FFFFFF (link) | 7,21 |
-| Claro | #0B52B8 / #EEF3FA (link) | 6,47 |
-| Claro | #FFFFFF / #0B52B8 (header, botão) | 7,21 |
-| Claro | #1A1A1A / #FFD60A (botão amarelo) | 12,33 |
-| Claro | #1A1A1A / #FF8A3D (botão laranja) | 7,42 |
-| Claro | #FFD60A / #0B52B8 (destaque no azul) | 5,11 |
-| Claro | #B42318 / #FFFFFF (erro) | 6,57 |
-| Claro | #067647 / #FFFFFF (sucesso) | 5,69 |
-| Escuro | #F2F5FA / #0A1428 | 16,80 |
-| Escuro | #B6C2D9 / #0A1428 | 10,24 |
-| Escuro | #B6C2D9 / #12203F | 8,98 |
-| Escuro | #8DBBFF / #0A1428 (link) | 9,34 |
-| Escuro | #0A1428 / #FFD60A (botão) | 13,01 |
-| Escuro | #FF9B91 / #0A1428 (erro) | 9,05 |
-| Escuro | #6CE9A6 / #0A1428 (sucesso) | 12,11 |
-| Alto contraste | #FFFFFF / #000000 | 21,00 |
-| Alto contraste | #FFD60A / #000000 | 14,88 |
-| **Proibido** | #FFD60A / #FFFFFF | 1,41 |
-| **Proibido** | #FF8A3D / #FFFFFF | 2,35 |
+| Claro | tinta #14110F / papel #F4F1EA | 16,67 |
+| Claro | cinza #5A554C / papel | 6,56 |
+| Claro | azul #0B52B8 / papel | 6,39 |
+| Claro | tinta / marca-texto #FFD60A | 13,32 |
+| Claro | papel / azul (botão) | 6,39 |
+| Escuro | texto #EDEAE1 / marinho #0E1726 | 14,93 |
+| Escuro | link #8DBBFF / marinho | 9,14 |
+| Alto contraste | branco / preto | 21,00 |
+| Alto contraste | amarelo / preto | 14,88 |
 
-Regra: amarelo e laranja nunca são texto sobre branco; só fundo de botão com texto escuro, destaque sobre azul/preto ou decoração.
+**Auditoria automática no navegador:** percorri todos os textos visíveis da página inicial (146 trechos) comparando a cor real com o fundo real, nos temas claro, escuro, alto contraste claro e alto contraste escuro: **0 reprovações**. (Não cobre texto sobre imagens, pois não há fotos ainda.)
 
 ## 10 heurísticas de Nielsen
-1. **Visibilidade do estado do sistema** – a busca anuncia “N cartões encontrados”; o carrossel mostra o slide atual nos indicadores; o painel mostra o tamanho da fonte em %.
+1. **Visibilidade do estado do sistema** – a busca anuncia “N itens encontrados”; o carrossel mostra o slide atual nos indicadores; o painel mostra o tamanho da fonte em %.
 2. **Correspondência com o mundo real** – linguagem simples e o pato como personagem; ícones conhecidos (☰ menu, ⏸ pausa).
 3. **Controle e liberdade do usuário** – pausa do carrossel, “Limpar busca”, “Restaurar padrão” no painel, Esc fecha menu e painel.
 4. **Consistência e padrões** – mesmo cabeçalho/rodapé nas duas páginas, mesmos botões e cores de erro/sucesso em todos os formulários.
 5. **Prevenção de erros** – campos com tipo correto (`email`, `password`), dicas (“mínimo 10 caracteres”), `autocomplete`, mostrar senha para conferir o que digitou.
 6. **Reconhecimento em vez de memorização** – labels sempre visíveis, categorias da busca listadas, conta de teste mostrada no login.
 7. **Flexibilidade e eficiência** – skip-link, setas do teclado no carrossel, busca por texto + categoria, preferências salvas entre visitas.
-8. **Estética e design minimalista** – página única com poucas seções, paleta curta, cartões com o mesmo formato.
+8. **Estética e design minimalista** – página única com poucas seções, paleta curta, cartões com o mesmo sistema tipográfico.
 9. **Ajudar a reconhecer, diagnosticar e corrigir erros** – mensagem ao lado do campo, dizendo o problema e como corrigir; foco vai ao primeiro erro; resumo em `aria-live`.
 10. **Ajuda e documentação** – microcopy de apoio nos formulários, mensagem “nenhum resultado” com sugestão, este README.
 
@@ -75,7 +68,7 @@ Regra: amarelo e laranja nunca são texto sobre branco; só fundo de botão com 
 | Labels e erros associados (`aria-describedby`, `aria-invalid`, `aria-live`) | Testado por script |
 | Carrossel: pausa, teclado, `prefers-reduced-motion` (2.2.2) | Testado por script |
 | Painel: tema, fonte, contraste, animações + localStorage | Testado por script (persiste entre páginas) |
-| Busca e “nenhum resultado”; contato e login (erros e sucesso simulado) | Testado por script |
+| Busca (esconde seções vazias) e “nenhum resultado”; contato e login (erros e sucesso simulado) | Testado por script |
 | Zoom/reflow até 400% | **Não testado manualmente** |
 | Leitor de tela real (NVDA) | **Não testado** |
 | Lighthouse Acessibilidade ≥ 95 | **Rodar no Chrome** (DevTools → Lighthouse) e anotar a nota |
