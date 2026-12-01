@@ -7,49 +7,55 @@
   <meta name="description" content="Login simulado do protótipo acadêmico do CATECH. Sem backend real.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/a11y.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="site-header">
-    <div class="container site-header__bar">
+  <header class="masthead" id="topo">
+    <div class="masthead__strip label">
+      <div class="container">
+        <span>Centro Acadêmico de Engenharias e Ciências Tecnológicas</span>
+        <span>Nº 01 · Protótipo acadêmico</span>
+      </div>
+    </div>
+    <div class="container masthead__bar">
       <a class="brand" href="index.html" aria-label="CATECH – página inicial">
-        <span class="logo-badge">
+        <span class="stamp">
           <img src="assets/img/logo-pato.png" width="64" height="64" alt="Mascote do CATECH: pato preto com coroa amarela e bico laranja"
                onerror="this.onerror=null;this.src='assets/img/placeholder-pato.svg'">
         </span>
-        CATECH
+        <span class="brand__word">CATECH</span>
       </a>
-      <button class="btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
-        <span aria-hidden="true">☰</span> Menu
-      </button>
       <nav class="nav" id="menu-principal" aria-label="Principal" hidden>
-        <ul>
-          <li><a href="index.html">Início</a></li>
+        <ol>
+          <li><a href="index.html#sobre">Sobre</a></li>
+          <li><a href="index.html#projetos">Projetos</a></li>
+          <li><a href="index.html#agenda">Agenda</a></li>
           <li><a href="index.html#contato">Contato</a></li>
-          <li><a href="login.html" aria-current="page">Entrar</a></li>
-        </ul>
+        </ol>
       </nav>
-      <button class="btn" id="a11y-toggle" type="button" aria-expanded="false" aria-controls="painel-a11y">
-        <span aria-hidden="true">♿</span> Acessibilidade
+      <button class="a11y-btn" id="a11y-toggle" type="button" aria-expanded="false" aria-controls="painel-a11y">
+        <span class="a11y-btn__short" aria-hidden="true">Aa</span><span class="a11y-btn__long">Acessibilidade</span>
+      </button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-toggle__bars" aria-hidden="true"></span><span>Menu</span>
       </button>
     </div>
   </header>
 
   <main id="conteudo" class="auth">
-    <div class="auth__box">
-      <span class="logo-badge">
-        <img src="assets/img/logo-pato.png" width="80" height="80" alt=""
-             onerror="this.onerror=null;this.src='assets/img/placeholder-pato.svg'">
-      </span>
-      <h1 style="text-align:center;font-size:1.5rem">Entrar</h1>
-      <p class="placeholder-note" style="text-align:center">Login simulado: nenhum dado é enviado a servidor.<br>
-        Conta de teste [EXEMPLO]: <strong>aluno@exemplo.com</strong> / <strong>Catech@2026</strong></p>
+    <div class="container auth__grid">
+      <div>
+        <p class="label">Área de demonstração</p>
+        <h1>Entrar</h1>
+        <p class="lede">Login simulado: nenhum dado sai do seu navegador.</p>
+        <p class="cover__note">Conta de teste [EXEMPLO]<br><strong>aluno@exemplo.com</strong> · <strong>Catech@2026</strong></p>
+      </div>
 
-      <form class="form" id="form-login" novalidate style="margin-inline:auto">
+      <form class="form" id="form-login" novalidate>
         <div class="form-feedback" id="login-feedback" role="alert" tabindex="-1"></div>
 
         <div class="field">
@@ -67,15 +73,15 @@
           <p class="error-msg" id="l-senha-erro" hidden></p>
         </div>
 
-        <button class="btn btn--accent" type="submit">Entrar</button>
-        <p style="margin:0"><a href="index.html">← Voltar ao site</a></p>
+        <button class="btn btn--mark" type="submit">Entrar</button>
+        <p style="margin:0"><a class="link" href="index.html">← Voltar à edição</a></p>
       </form>
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer class="colophon">
     <div class="container">
-      <p class="footer-bottom" style="border:0;margin:0;padding:0">© <span id="ano">2026</span> — Protótipo acadêmico, não é o site oficial do CATECH.</p>
+      <p class="colophon__bottom" style="border:0;margin:0;padding:0"><span>© <span id="ano">2026</span> · Protótipo acadêmico, não é o site oficial do CATECH</span><a href="index.html">Início</a></p>
     </div>
   </footer>
 

@@ -7,224 +7,346 @@
   <meta name="description" content="Protótipo acadêmico do site do CATECH – Centro Acadêmico de Engenharias e Ciências Tecnológicas. Projeto de Desenvolvimento de Interfaces, CEUB.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
-  <!-- a11y.js no <head>: aplica o tema salvo ANTES de pintar a página (evita "piscar" claro→escuro) -->
+  <!-- a11y.js no <head>: aplica o tema salvo antes de pintar a página -->
   <script src="js/a11y.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <header class="site-header">
-    <div class="container site-header__bar">
+  <header class="masthead" id="topo">
+    <div class="masthead__strip label">
+      <div class="container">
+        <span>Centro Acadêmico de Engenharias e Ciências Tecnológicas</span>
+        <span>Nº 01 · Protótipo acadêmico</span>
+      </div>
+    </div>
+    <div class="container masthead__bar">
       <a class="brand" href="index.html" aria-label="CATECH – página inicial">
-        <span class="logo-badge">
+        <span class="stamp">
           <img src="assets/img/logo-pato.png" width="64" height="64" alt="Mascote do CATECH: pato preto com coroa amarela e bico laranja"
                onerror="this.onerror=null;this.src='assets/img/placeholder-pato.svg'">
         </span>
-        CATECH
+        <span class="brand__word">CATECH</span>
       </a>
 
-      <button class="btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
-        <span aria-hidden="true">☰</span> Menu
-      </button>
-
       <nav class="nav" id="menu-principal" aria-label="Principal" hidden>
-        <ul>
+        <ol>
           <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#explore">Explore</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#agenda">Agenda</a></li>
+          <li><a href="#diretoria">Diretoria</a></li>
+          <li><a href="#participar">Participar</a></li>
           <li><a href="#contato">Contato</a></li>
-          <li><a href="login.html">Entrar</a></li>
-        </ul>
+        </ol>
+        <p class="nav__extra"><a class="link" href="login.html">Entrar (demonstração)</a></p>
       </nav>
 
-      <button class="btn" id="a11y-toggle" type="button" aria-expanded="false" aria-controls="painel-a11y">
-        <span aria-hidden="true">♿</span> Acessibilidade
+      <button class="a11y-btn" id="a11y-toggle" type="button" aria-expanded="false" aria-controls="painel-a11y">
+        <span class="a11y-btn__short" aria-hidden="true">Aa</span><span class="a11y-btn__long">Acessibilidade</span>
       </button>
       <!-- #painel-a11y é inserido aqui por js/a11y.js -->
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-toggle__bars" aria-hidden="true"></span><span>Menu</span>
+      </button>
     </div>
   </header>
 
   <main id="conteudo">
 
-    <!-- HERO + CARROSSEL -->
-    <section class="hero" aria-labelledby="titulo-hero">
-      <div class="container">
-        <div class="hero__lead">
-          <h1 id="titulo-hero">Engenharia e tecnologia <span>com cara de pato</span></h1>
-          <p>Bem-vindo ao CATECH! Aqui você encontra quem somos, o que rola no centro acadêmico e como entrar na turma. Quack! 🦆</p>
-          <p class="placeholder-note" style="color:#c9d4e8">Protótipo acadêmico — não é o site oficial. Textos marcados com [EXEMPLO] devem ser substituídos.</p>
+    <!-- CAPA -->
+    <section class="cover" aria-labelledby="titulo-capa">
+      <div class="container cover__grid">
+        <p class="cover__kicker label"><span>Nº 01</span><span>Edição de protótipo</span><span>CEUB · 2/2026</span></p>
+
+        <div class="cover__title">
+          <h1 id="titulo-capa">O centro acadêmico das <em>engenharias</em> e das <span class="hl">ciências tecnológicas</span>.</h1>
         </div>
 
-        <div class="carousel" id="carrossel" role="region" aria-roledescription="carrossel" aria-label="Destaques do CATECH">
-          <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="1 de 3">
-            <img src="assets/img/slide-1.svg" width="1200" height="500" alt="[EXEMPLO] Ilustração abstrata em azul com linhas de circuito e pontos amarelos">
-            <div class="carousel__caption">
-              <h2>[EXEMPLO] Calouros 2026</h2>
-              <p>[EXEMPLO] Texto de destaque sobre a recepção de novos alunos.</p>
-            </div>
-          </div>
-          <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="2 de 3" hidden>
-            <img src="assets/img/slide-2.svg" width="1200" height="500" loading="lazy" alt="[EXEMPLO] Ilustração abstrata em azul-marinho com engrenagens laranja">
-            <div class="carousel__caption">
-              <h2>[EXEMPLO] Semana de tecnologia</h2>
-              <p>[EXEMPLO] Texto de destaque sobre um evento do centro acadêmico.</p>
-            </div>
-          </div>
-          <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="3 de 3" hidden>
-            <img src="assets/img/slide-3.svg" width="1200" height="500" loading="lazy" alt="[EXEMPLO] Ilustração abstrata em azul com formas geométricas amarelas e laranja">
-            <div class="carousel__caption">
-              <h2>[EXEMPLO] Participe da gestão</h2>
-              <p>[EXEMPLO] Texto de destaque convidando para colaborar com o CATECH.</p>
-            </div>
-          </div>
+        <figure class="photo cover__fig">
+          <div class="ph" role="img" aria-label="Espaço reservado para a fotografia de capa. Foto real do CATECH a substituir."><span>Foto de capa · a substituir</span></div>
+          <figcaption><b>Fig. 1</b> [EXEMPLO] Legenda da foto de capa: quem, onde e quando.</figcaption>
+        </figure>
 
-          <div class="carousel__controls">
-            <button class="btn" type="button" data-carousel="pause" aria-label="Pausar rotação automática">⏸</button>
-            <div class="carousel__dots" role="group" aria-label="Escolher slide"></div>
-            <div style="display:flex;gap:.4rem">
-              <button class="btn" type="button" data-carousel="prev" aria-label="Slide anterior">‹</button>
-              <button class="btn" type="button" data-carousel="next" aria-label="Próximo slide">›</button>
-            </div>
+        <div class="cover__text">
+          <p class="cover__deck">Este é o protótipo do site do CATECH, feito como projeto de Desenvolvimento de Interfaces no CEUB. O texto oficial entra no lugar de tudo que estiver marcado [EXEMPLO].</p>
+          <div class="cover__meta">
+            <a class="btn" href="#sobre">Ler a edição</a>
+            <a class="link" href="#participar">Como participar</a>
           </div>
+          <p class="cover__note" style="margin-top:1.5rem">Não é o site oficial. Fotos, nomes e textos reais ainda não foram fornecidos.</p>
         </div>
       </div>
     </section>
 
-    <!-- SOBRE / MISSÃO -->
-    <section class="section" id="sobre" aria-labelledby="titulo-sobre">
-      <div class="container about">
-        <img class="about__img" src="assets/img/logo-pato.png" width="224" height="224" loading="lazy"
-             alt="Mascote do CATECH: pato preto com coroa amarela"
-             onerror="this.onerror=null;this.src='assets/img/placeholder-pato.svg'">
+    <!-- DESTAQUES (carrossel acessível) -->
+    <div class="carousel" id="carrossel" role="region" aria-roledescription="carrossel" aria-label="Destaques da edição">
+      <div class="container">
+        <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="1 de 3">
+          <div class="carousel__text">
+            <p class="label">Destaque 1 · [EXEMPLO]</p>
+            <h2>[EXEMPLO] Título do primeiro destaque</h2>
+            <p>[EXEMPLO] Linha de apoio do destaque, em até duas frases.</p>
+          </div>
+          <figure class="photo carousel__fig">
+            <div class="ph" role="img" aria-label="Espaço reservado para foto do destaque 1"><span>Foto · a substituir</span></div>
+          </figure>
+        </div>
+        <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="2 de 3" hidden>
+          <div class="carousel__text">
+            <p class="label">Destaque 2 · [EXEMPLO]</p>
+            <h2>[EXEMPLO] Título do segundo destaque</h2>
+            <p>[EXEMPLO] Linha de apoio do destaque, em até duas frases.</p>
+          </div>
+          <figure class="photo carousel__fig">
+            <div class="ph" role="img" aria-label="Espaço reservado para foto do destaque 2"><span>Foto · a substituir</span></div>
+          </figure>
+        </div>
+        <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="3 de 3" hidden>
+          <div class="carousel__text">
+            <p class="label">Destaque 3 · [EXEMPLO]</p>
+            <h2>[EXEMPLO] Título do terceiro destaque</h2>
+            <p>[EXEMPLO] Linha de apoio do destaque, em até duas frases.</p>
+          </div>
+          <figure class="photo carousel__fig">
+            <div class="ph" role="img" aria-label="Espaço reservado para foto do destaque 3"><span>Foto · a substituir</span></div>
+          </figure>
+        </div>
+
+        <div class="carousel__controls">
+          <div class="carousel__dots" role="group" aria-label="Escolher destaque"></div>
+          <button class="btn btn--ghost" type="button" data-carousel="pause" aria-label="Pausar rotação automática">⏸</button>
+          <button class="btn btn--ghost" type="button" data-carousel="prev" aria-label="Destaque anterior">‹</button>
+          <button class="btn btn--ghost" type="button" data-carousel="next" aria-label="Próximo destaque">›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUSCA (índice remissivo) -->
+    <section class="finder" aria-labelledby="titulo-busca">
+      <div class="container">
+        <h2 id="titulo-busca" class="label" style="margin:0;font-family:var(--mono);letter-spacing:.08em">Procurar na edição</h2>
         <div>
-          <span class="eyebrow">Sobre</span>
-          <h2 id="titulo-sobre">Quem é o CATECH?</h2>
-          <p>O CATECH é o Centro Acadêmico de Engenharias e Ciências Tecnológicas.</p>
-          <p>[EXEMPLO] Substitua este parágrafo pela descrição oficial do centro acadêmico, sua história e sua missão.</p>
-          <a class="btn btn--accent" href="#explore">Ver cartões</a>
+          <form role="search" aria-label="Pesquisar na edição" id="form-busca" novalidate>
+            <div class="field">
+              <label for="busca-texto">Palavra</label>
+              <input class="input" type="search" id="busca-texto" name="q" autocomplete="off" placeholder="Ex.: evento, projeto, diretoria" aria-describedby="busca-status">
+            </div>
+            <div class="field">
+              <label for="busca-categoria">Seção</label>
+              <select class="input" id="busca-categoria" name="categoria">
+                <option value="todas">Todas</option>
+                <option value="sobre">Sobre</option>
+                <option value="projetos">Projetos</option>
+                <option value="eventos">Agenda</option>
+                <option value="noticias">Notícias</option>
+                <option value="diretoria">Diretoria</option>
+                <option value="participar">Participar</option>
+              </select>
+            </div>
+          </form>
+          <p class="status" id="busca-status" role="status" aria-live="polite"></p>
         </div>
       </div>
     </section>
 
-    <!-- BUSCA + CARTÕES -->
-    <section class="section section--alt" id="explore" aria-labelledby="titulo-explore">
+    <div class="container">
+      <div class="empty" id="sem-resultado" hidden>
+        <p><strong>Nada encontrado nesta edição.</strong></p>
+        <p>Tente outra palavra ou volte para “Todas” as seções.</p>
+        <button class="btn btn--ghost" type="button" id="limpar-busca">Limpar busca</button>
+      </div>
+    </div>
+
+    <!-- 01 SOBRE -->
+    <section class="section" id="sobre" aria-labelledby="titulo-sobre" data-group>
       <div class="container">
-        <span class="eyebrow">Explore</span>
-        <h2 id="titulo-explore">Tudo sobre o CATECH</h2>
-        <p class="section__intro">Digite uma palavra ou escolha uma categoria para filtrar os cartões.</p>
-
-        <form class="search" role="search" aria-label="Pesquisar nos cartões" id="form-busca" novalidate>
-          <div class="field">
-            <label for="busca-texto">Buscar</label>
-            <input class="input" type="search" id="busca-texto" name="q" autocomplete="off" placeholder="Ex.: evento, diretoria, notícia" aria-describedby="busca-status">
-          </div>
-          <div class="field">
-            <label for="busca-categoria">Categoria</label>
-            <select class="input" id="busca-categoria" name="categoria">
-              <option value="todas">Todas</option>
-              <option value="sobre">Sobre</option>
-              <option value="diretoria">Diretoria</option>
-              <option value="eventos">Eventos</option>
-              <option value="noticias">Notícias</option>
-              <option value="participar">Participar</option>
-            </select>
-          </div>
-        </form>
-        <p class="status" id="busca-status" role="status" aria-live="polite"></p>
-
-        <div class="grid" id="lista-cartoes">
-          <!-- data-keywords: palavras extras para a busca -->
-          <article class="card" data-category="sobre" data-keywords="o que é centro acadêmico engenharia">
-            <span class="badge">Sobre</span>
-            <h3>O que é o CATECH</h3>
-            <p>Centro Acadêmico de Engenharias e Ciências Tecnológicas. [EXEMPLO] Complete com a descrição oficial.</p>
-          </article>
-          <article class="card" data-category="sobre" data-keywords="missão visão valores">
-            <span class="badge">Sobre</span>
-            <h3>Missão</h3>
-            <p>[EXEMPLO] Texto da missão do centro acadêmico, a ser substituído pelo texto oficial.</p>
-          </article>
-
-          <article class="card" data-category="diretoria" data-keywords="presidente gestão">
-            <span class="badge">Diretoria</span>
-            <div class="avatar" aria-hidden="true">N</div>
-            <h3>[EXEMPLO] Nome Sobrenome</h3>
-            <p class="card__meta">[EXEMPLO] Presidência</p>
-          </article>
-          <article class="card" data-category="diretoria" data-keywords="vice gestão">
-            <span class="badge">Diretoria</span>
-            <div class="avatar" aria-hidden="true">N</div>
-            <h3>[EXEMPLO] Nome Sobrenome</h3>
-            <p class="card__meta">[EXEMPLO] Vice-presidência</p>
-          </article>
-          <article class="card" data-category="diretoria" data-keywords="comunicação marketing redes">
-            <span class="badge">Diretoria</span>
-            <div class="avatar" aria-hidden="true">N</div>
-            <h3>[EXEMPLO] Nome Sobrenome</h3>
-            <p class="card__meta">[EXEMPLO] Comunicação</p>
-          </article>
-
-          <article class="card" data-category="eventos" data-keywords="calouros recepção festa">
-            <span class="badge">Eventos</span>
-            <h3>[EXEMPLO] Recepção de calouros</h3>
-            <p class="card__meta">[EXEMPLO] Data e local a definir</p>
-            <p>[EXEMPLO] Descrição curta do evento.</p>
-          </article>
-          <article class="card" data-category="eventos" data-keywords="palestra semana tecnologia">
-            <span class="badge">Eventos</span>
-            <h3>[EXEMPLO] Semana de tecnologia</h3>
-            <p class="card__meta">[EXEMPLO] Data e local a definir</p>
-            <p>[EXEMPLO] Descrição curta do evento.</p>
-          </article>
-          <article class="card" data-category="eventos" data-keywords="workshop oficina">
-            <span class="badge">Eventos</span>
-            <h3>[EXEMPLO] Workshop prático</h3>
-            <p class="card__meta">[EXEMPLO] Data e local a definir</p>
-            <p>[EXEMPLO] Descrição curta do evento.</p>
-          </article>
-
-          <article class="card" data-category="noticias" data-keywords="aviso comunicado">
-            <span class="badge">Notícias</span>
-            <h3>[EXEMPLO] Título da notícia 1</h3>
-            <p class="card__meta">[EXEMPLO] Data</p>
-            <p>[EXEMPLO] Resumo da notícia em duas linhas.</p>
-          </article>
-          <article class="card" data-category="noticias" data-keywords="resultado novidade">
-            <span class="badge">Notícias</span>
-            <h3>[EXEMPLO] Título da notícia 2</h3>
-            <p class="card__meta">[EXEMPLO] Data</p>
-            <p>[EXEMPLO] Resumo da notícia em duas linhas.</p>
-          </article>
-
-          <article class="card" data-category="participar" data-keywords="como participar entrar voluntário">
-            <span class="badge">Participar</span>
-            <h3>Como participar</h3>
-            <p>[EXEMPLO] Explique os passos para quem quer se envolver: acompanhar as redes, ir aos eventos, falar com a diretoria pelo formulário de contato.</p>
-          </article>
-          <article class="card" data-category="participar" data-keywords="benefícios vantagens networking">
-            <span class="badge">Participar</span>
-            <h3>Benefícios</h3>
-            <p>[EXEMPLO] Liste os benefícios reais de participar do centro acadêmico, conforme definido pela diretoria.</p>
-          </article>
+        <div class="section__head">
+          <p class="label"><span class="num">01</span> Sobre</p>
+          <h2 id="titulo-sobre">Quem é o CATECH</h2>
         </div>
-
-        <div class="empty" id="sem-resultado" hidden>
-          <p><strong>Nenhum cartão encontrado.</strong></p>
-          <p>O pato procurou em todo lugar! Tente outra palavra ou escolha a categoria “Todas”.</p>
-          <button class="btn btn--ghost" type="button" id="limpar-busca">Limpar busca</button>
+        <div class="about">
+          <p class="label about__lead-label">Apresentação</p>
+          <div class="about__body">
+            <article class="item" data-category="sobre" data-keywords="o que é centro acadêmico engenharia ciências tecnológicas">
+              <p>O CATECH é o Centro Acadêmico de Engenharias e Ciências Tecnológicas, vinculado ao contexto acadêmico do CEUB.</p>
+              <p>[EXEMPLO] Substitua este parágrafo pela apresentação oficial: como o centro acadêmico surgiu, quem ele representa e o que faz no dia a dia.</p>
+            </article>
+            <article class="item mission" data-category="sobre" data-keywords="missão objetivos valores">
+              <h3>Missão</h3>
+              <p>[EXEMPLO] Texto da missão, a ser substituído pelo texto oficial da diretoria.</p>
+            </article>
+          </div>
+          <dl class="marginalia">
+            <div><dt>Nome completo</dt><dd>Centro Acadêmico de Engenharias e Ciências Tecnológicas</dd></div>
+            <div><dt>Instituição</dt><dd>CEUB</dd></div>
+            <div><dt>Fundação</dt><dd>[EXEMPLO] ano</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- CONTATO -->
-    <section class="section" id="contato" aria-labelledby="titulo-contato">
+    <!-- 02 PROJETOS E EXTENSÃO -->
+    <section class="section section--tint" id="projetos" aria-labelledby="titulo-projetos" data-group>
       <div class="container">
-        <span class="eyebrow">Contato</span>
-        <h2 id="titulo-contato">Fale com o CATECH</h2>
-        <p class="section__intro">Todos os campos são obrigatórios. Este formulário é uma simulação: nada é enviado.</p>
+        <div class="section__head">
+          <p class="label"><span class="num">02</span> Projetos e extensão</p>
+          <h2 id="titulo-projetos">O que o centro acadêmico faz</h2>
+        </div>
+        <div class="stories">
+          <article class="story story--lead item" data-category="projetos" data-keywords="projeto extensão destaque">
+            <figure class="photo" style="--ratio:16/9"><div class="ph" role="img" aria-label="Espaço reservado para foto do projeto principal"><span>Foto do projeto · a substituir</span></div></figure>
+            <p class="badge">Projeto em destaque · [EXEMPLO]</p>
+            <h3>[EXEMPLO] Nome do projeto principal</h3>
+            <p>[EXEMPLO] Descrição curta: o que é, para quem e como estudantes participam.</p>
+          </article>
+          <div class="stories__side">
+          <article class="story story--b item" data-category="projetos" data-keywords="projeto pesquisa">
+            <p class="badge">Projeto · [EXEMPLO]</p>
+            <h3>[EXEMPLO] Nome do projeto B</h3>
+            <p>[EXEMPLO] Descrição curta do projeto.</p>
+          </article>
+          <article class="story story--c item" data-category="projetos" data-keywords="extensão comunidade">
+            <p class="badge">Extensão · [EXEMPLO]</p>
+            <h3>[EXEMPLO] Nome do projeto C</h3>
+            <p>[EXEMPLO] Descrição curta do projeto.</p>
+          </article>
+          </div>
+          <div class="story story--soon">
+            <p class="badge">Espaço aberto</p>
+            <h3>Novos projetos entram aqui</h3>
+            <p>Esta área cresce conforme o CATECH registrar novos projetos e ações de extensão.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 AGENDA E NOTÍCIAS -->
+    <section class="section" id="agenda" aria-labelledby="titulo-agenda" data-group>
+      <div class="container">
+        <div class="section__head">
+          <p class="label"><span class="num">03</span> Agenda e notícias</p>
+          <h2 id="titulo-agenda">Próximos encontros e o que aconteceu</h2>
+        </div>
+        <div class="split">
+          <div>
+            <p class="col-title">Agenda</p>
+            <ul class="agenda">
+              <li class="item" data-category="eventos" data-keywords="calouros recepção">
+                <span class="date">00<small>mês [EXEMPLO]</small></span>
+                <div><h3>[EXEMPLO] Recepção de calouros</h3><p>[EXEMPLO] Local e horário a definir.</p></div>
+              </li>
+              <li class="item" data-category="eventos" data-keywords="palestra semana tecnologia">
+                <span class="date">00<small>mês [EXEMPLO]</small></span>
+                <div><h3>[EXEMPLO] Semana de tecnologia</h3><p>[EXEMPLO] Local e horário a definir.</p></div>
+              </li>
+              <li class="item" data-category="eventos" data-keywords="workshop oficina">
+                <span class="date">00<small>mês [EXEMPLO]</small></span>
+                <div><h3>[EXEMPLO] Workshop prático</h3><p>[EXEMPLO] Local e horário a definir.</p></div>
+              </li>
+            </ul>
+          </div>
+          <div class="news">
+            <p class="col-title">Notícias</p>
+            <article class="news__lead item" data-category="noticias" data-keywords="aviso comunicado destaque">
+              <p class="label">[EXEMPLO] Data</p>
+              <h3>[EXEMPLO] Título da notícia principal</h3>
+              <p>[EXEMPLO] Resumo da notícia em duas ou três linhas.</p>
+            </article>
+            <article class="item" data-category="noticias" data-keywords="resultado novidade">
+              <p class="label">[EXEMPLO] Data</p>
+              <h3>[EXEMPLO] Título de notícia secundária</h3>
+            </article>
+            <article class="item" data-category="noticias" data-keywords="aviso">
+              <p class="label">[EXEMPLO] Data</p>
+              <h3>[EXEMPLO] Outra notícia secundária</h3>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 DIRETORIA (expediente) -->
+    <section class="section section--tint" id="diretoria" aria-labelledby="titulo-diretoria" data-group>
+      <div class="container">
+        <div class="section__head">
+          <p class="label"><span class="num">04</span> Diretoria</p>
+          <h2 id="titulo-diretoria">Expediente</h2>
+        </div>
+        <p class="lede">Nomes, cargos e fotos reais entram aqui, cada um com a autorização da pessoa.</p>
+        <ul class="roll">
+          <li class="item" data-category="diretoria" data-keywords="diretoria equipe membro presidência presidente">
+            <div class="ph" role="img" aria-label="Espaço reservado para foto da pessoa"><span>Foto</span></div>
+            <span class="roll__role">[CARGO]</span>
+            <span class="roll__name">[Nome Sobrenome]</span>
+          </li>
+          <li class="item" data-category="diretoria" data-keywords="diretoria equipe membro vice-presidência">
+            <div class="ph" role="img" aria-label="Espaço reservado para foto da pessoa"><span>Foto</span></div>
+            <span class="roll__role">[CARGO]</span>
+            <span class="roll__name">[Nome Sobrenome]</span>
+          </li>
+          <li class="item" data-category="diretoria" data-keywords="diretoria equipe membro comunicação marketing redes">
+            <div class="ph" role="img" aria-label="Espaço reservado para foto da pessoa"><span>Foto</span></div>
+            <span class="roll__role">[CARGO]</span>
+            <span class="roll__name">[Nome Sobrenome]</span>
+          </li>
+          <li class="item" data-category="diretoria" data-keywords="diretoria equipe membro projetos eventos">
+            <div class="ph" role="img" aria-label="Espaço reservado para foto da pessoa"><span>Foto</span></div>
+            <span class="roll__role">[CARGO]</span>
+            <span class="roll__name">[Nome Sobrenome]</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 05 COMO PARTICIPAR -->
+    <section class="section" id="participar" aria-labelledby="titulo-participar" data-group>
+      <div class="container">
+        <div class="section__head">
+          <p class="label"><span class="num">05</span> Participar</p>
+          <h2 id="titulo-participar">Como entrar na turma</h2>
+        </div>
+        <ol class="steps">
+          <li class="item" data-category="participar" data-keywords="como participar acompanhar redes">
+            <div><h3>Acompanhe</h3><p>[EXEMPLO] Siga o CATECH nas redes e veja a agenda para saber o que está para acontecer.</p></div>
+          </li>
+          <li class="item" data-category="participar" data-keywords="eventos presença">
+            <div><h3>Apareça</h3><p>[EXEMPLO] Vá a um evento ou reunião aberta. Não precisa de convite.</p></div>
+          </li>
+          <li class="item" data-category="participar" data-keywords="contato diretoria voluntário">
+            <div><h3>Fale com a gente</h3><p>Use o formulário de contato abaixo. [EXEMPLO] Ajuste com o processo real de ingresso.</p></div>
+          </li>
+        </ol>
+        <dl class="benefits">
+          <div class="item" data-category="participar" data-keywords="benefícios vantagens">
+            <dt>[EXEMPLO] Benefício 1</dt><dd>Descreva um benefício real de participar.</dd>
+          </div>
+          <div class="item" data-category="participar" data-keywords="benefícios networking">
+            <dt>[EXEMPLO] Benefício 2</dt><dd>Descreva um benefício real de participar.</dd>
+          </div>
+          <div class="item" data-category="participar" data-keywords="benefícios experiência">
+            <dt>[EXEMPLO] Benefício 3</dt><dd>Descreva um benefício real de participar.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 06 CONTATO -->
+    <section class="section section--tint" id="contato" aria-labelledby="titulo-contato">
+      <div class="container contact">
+        <div>
+          <p class="label"><span class="num">06</span> Contato</p>
+          <h2 id="titulo-contato">Fale com o CATECH</h2>
+          <p class="contact__big">Pelo Instagram ou por e-mail. Se preferir, escreva aqui.</p>
+          <ul class="contact__list">
+            <li><a class="link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram do CATECH <span class="sr-only">(abre em nova aba; link de exemplo, trocar pelo perfil real)</span></a></li>
+            <li><a class="link" href="mailto:contato@exemplo.com">contato@exemplo.com</a> <span class="label">[EXEMPLO]</span></li>
+          </ul>
+        </div>
 
         <form class="form" id="form-contato" novalidate>
+          <p class="label">Todos os campos são obrigatórios · simulação, nada é enviado</p>
           <div class="field">
             <label for="c-nome">Nome</label>
             <input class="input" id="c-nome" name="nome" type="text" autocomplete="name" required aria-describedby="c-nome-erro">
@@ -247,38 +369,40 @@
             <p class="error-msg" id="c-mensagem-erro" hidden></p>
           </div>
           <div class="form-feedback" id="contato-feedback" role="status" aria-live="polite" tabindex="-1"></div>
-          <button class="btn btn--accent" type="submit">Enviar mensagem</button>
+          <button class="btn btn--mark" type="submit">Enviar mensagem</button>
         </form>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="colophon">
     <div class="container">
-      <div class="footer-grid">
+      <div class="colophon__grid">
         <div>
-          <h2>CATECH</h2>
+          <p class="colophon__name">CATECH</p>
           <p>Centro Acadêmico de Engenharias e Ciências Tecnológicas.</p>
-          <p>Protótipo acadêmico — Desenvolvimento de Interfaces, CEUB, 2/2026.</p>
+          <p class="label">Protótipo acadêmico · Desenvolvimento de Interfaces · CEUB · 2/2026</p>
         </div>
-        <div>
-          <h2>Contato</h2>
-          <ul>
-            <li><a href="mailto:contato@exemplo.com">contato@exemplo.com</a> [EXEMPLO]</li>
-            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram do CATECH <span class="sr-only">(abre em nova aba; link de exemplo, trocar pelo perfil real)</span></a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>Links úteis</h2>
+        <nav aria-label="Rodapé">
+          <p class="label">Nesta edição</p>
           <ul>
             <li><a href="#sobre">Sobre</a></li>
-            <li><a href="#explore">Explore</a></li>
-            <li><a href="login.html">Entrar</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#agenda">Agenda</a></li>
+            <li><a href="#diretoria">Diretoria</a></li>
+            <li><a href="login.html">Entrar (demonstração)</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="label">Fale conosco</p>
+          <ul>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span class="sr-only">(abre em nova aba; link de exemplo)</span></a></li>
+            <li><a href="mailto:contato@exemplo.com">contato@exemplo.com</a> [EXEMPLO]</li>
             <li><a href="https://www.uniceub.br/" target="_blank" rel="noopener noreferrer">CEUB <span class="sr-only">(abre em nova aba)</span></a></li>
           </ul>
         </div>
       </div>
-      <p class="footer-bottom">© <span id="ano">2026</span> — Protótipo acadêmico, não é o site oficial do CATECH.</p>
+      <p class="colophon__bottom"><span>© <span id="ano">2026</span> · Não é o site oficial do CATECH</span><a href="#topo">Voltar ao topo ↑</a></p>
     </div>
   </footer>
 
