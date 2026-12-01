@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Mascote do CATECH (placeholder)">
+  <rect width="200" height="200" fill="#fff"/>
+  <path d="M70 190c-30 0-40-30-40-50s10-30 25-30V60c0-25 20-40 45-40s45 15 45 40v40h-60c-10 0-10 20 0 20h50c20 0 30-10 30-10v20c0 40-30 60-60 60z" fill="#1a1a1a"/>
+  <path d="M150 55l35-5-8 30h-27z" fill="#ff8a3d"/>
+  <path d="M65 32l-20-25 25 10 15-18 15 18 25-10-20 25z" fill="#ffd60a"/>
+  <ellipse cx="128" cy="62" rx="7" ry="11" fill="#fff"/>
+</svg>
