@@ -13,16 +13,19 @@
   var btn = document.getElementById('menu-toggle');
   var menu = document.getElementById('menu-principal');
   if (btn && menu) {
-    var desktop = window.matchMedia('(min-width: 48rem)');
+    var desktop = window.matchMedia('(min-width: 56rem)');
 
-    // No desktop o menu sempre aparece; no celular depende do botão.
+    // No desktop o menu fica em linha no cabeçalho; no celular é uma folha em tela cheia.
     function syncMenu() {
-      if (desktop.matches) { menu.hidden = false; }
-      else { menu.hidden = btn.getAttribute('aria-expanded') !== 'true'; }
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      if (desktop.matches) { menu.hidden = false; open = false; btn.setAttribute('aria-expanded', 'false'); }
+      else { menu.hidden = !open; }
+      document.body.classList.toggle('menu-open', open && !desktop.matches); // trava a rolagem do fundo
     }
     function setMenu(open) {
       btn.setAttribute('aria-expanded', String(open));
       syncMenu();
+      if (open) { var first = menu.querySelector('a'); if (first) first.focus(); }
     }
     btn.addEventListener('click', function () {
       setMenu(btn.getAttribute('aria-expanded') !== 'true');
@@ -37,6 +40,53 @@
     });
     desktop.addEventListener('change', syncMenu);
     syncMenu();
+  }
+
+  /* ---------- cabeçalho: encolhe ao rolar e informa sua altura ao CSS ---------- */
+  var header = document.querySelector('.masthead');
+  if (header) {
+    var setH = function () { document.documentElement.style.setProperty('--hh', header.offsetHeight + 'px'); };
+    var onScroll = function () {
+      header.classList.toggle('is-scrolled', window.scrollY > 40);
+      setH();
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', setH);
+    header.addEventListener('transitionend', setH); // altura final depois que a faixa recolhe
+    onScroll();
+  }
+
+  /* ---------- sumário: marca no menu a seção que está na tela ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('#menu-principal a[href^="#"]'));
+  if (links.length && 'IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) {
+          if (a.getAttribute('href') === '#' + en.target.id) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' }); // seção que cruza a faixa central da tela
+    links.forEach(function (a) {
+      var s = document.querySelector(a.getAttribute('href'));
+      if (s) spy.observe(s);
+    });
+  }
+
+  /* ---------- revelação suave ao rolar (só se o movimento é permitido) ---------- */
+  var noMotion = document.documentElement.getAttribute('data-motion') === 'reduce';
+  if (!noMotion && 'IntersectionObserver' in window) {
+    var targets = document.querySelectorAll('.section__head, .story, .agenda li, .news article, .roll li, .steps li');
+    var rev = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); rev.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    targets.forEach(function (t) {
+      // elementos já visíveis na carga ficam como estão; só os de baixo ganham a animação
+      if (t.getBoundingClientRect().top > window.innerHeight) { t.classList.add('will-reveal'); rev.observe(t); }
+    });
   }
 
   /* ---------- formulário de contato ---------- */
