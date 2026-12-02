@@ -26,7 +26,7 @@ js/main.js             menu em tela cheia (celular), cabeçalho que encolhe, sum
 js/carousel.js         carrossel "Destaques"
 js/search.js           busca e filtro (esconde seções sem resultado)
 js/login.js            login simulado
-assets/img/            logo-pato.png, placeholder-pato.svg, fotos/ (vazia, para fotos reais)
+assets/img/            logo-pato.png, slide-1..3.svg e card-1..3.svg (ilustrações autorais), placeholder-pato.svg, fotos/ (vazia, para fotos reais)
 ```
 
 ## Contraste (WCAG 2.2, razões calculadas)

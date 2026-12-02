@@ -42,6 +42,7 @@
         </ol>
         <p class="nav__extra"><a class="link" href="login.html">Entrar (demonstração)</a></p>
       </nav>
+      <a class="btn btn--mark login-link" href="login.html">Entrar</a>
 
       <button class="a11y-btn" id="a11y-toggle" type="button" aria-expanded="false" aria-controls="painel-a11y">
         <span class="a11y-btn__short" aria-hidden="true">Aa</span><span class="a11y-btn__long">Acessibilidade</span>
@@ -89,9 +90,7 @@
             <h2>[EXEMPLO] Título do primeiro destaque</h2>
             <p>[EXEMPLO] Linha de apoio do destaque, em até duas frases.</p>
           </div>
-          <figure class="photo carousel__fig">
-            <div class="ph" role="img" aria-label="Espaço reservado para foto do destaque 1"><span>Foto · a substituir</span></div>
-          </figure>
+          <img class="carousel__img" src="assets/img/slide-1.svg" width="800" height="450" alt="Ilustração em estilo de planta técnica: placa de circuito com um chip no centro e trilhas ligadas a pontos.">
         </div>
         <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="2 de 3" hidden>
           <div class="carousel__text">
@@ -99,9 +98,7 @@
             <h2>[EXEMPLO] Título do segundo destaque</h2>
             <p>[EXEMPLO] Linha de apoio do destaque, em até duas frases.</p>
           </div>
-          <figure class="photo carousel__fig">
-            <div class="ph" role="img" aria-label="Espaço reservado para foto do destaque 2"><span>Foto · a substituir</span></div>
-          </figure>
+          <img class="carousel__img" src="assets/img/slide-2.svg" width="800" height="450" loading="lazy" alt="Ilustração em estilo de planta técnica: três engrenagens e uma régua.">
         </div>
         <div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="3 de 3" hidden>
           <div class="carousel__text">
@@ -109,9 +106,7 @@
             <h2>[EXEMPLO] Título do terceiro destaque</h2>
             <p>[EXEMPLO] Linha de apoio do destaque, em até duas frases.</p>
           </div>
-          <figure class="photo carousel__fig">
-            <div class="ph" role="img" aria-label="Espaço reservado para foto do destaque 3"><span>Foto · a substituir</span></div>
-          </figure>
+          <img class="carousel__img" src="assets/img/slide-3.svg" width="800" height="450" loading="lazy" alt="Ilustração em estilo de planta técnica: símbolos de código, um sinal de menor, uma barra e um sinal de maior.">
         </div>
 
         <div class="carousel__controls">
@@ -184,6 +179,30 @@
             <div><dt>Fundação</dt><dd>[EXEMPLO] ano</dd></div>
           </dl>
         </div>
+        <h3 class="cards-title">Entenda em três cartões</h3>
+        <div class="cards">
+          <article class="card item" data-category="sobre" data-keywords="cartão explicativo o que é centro acadêmico">
+            <img class="card__img" src="assets/img/card-1.svg" width="800" height="450" loading="lazy" alt="Ilustração em estilo de planta técnica: pontos ligados por linhas a um círculo amarelo central.">
+            <p class="badge">Cartão explicativo</p>
+            <h4>O que é o CATECH</h4>
+            <p>Centro Acadêmico de Engenharias e Ciências Tecnológicas, vinculado ao contexto acadêmico do CEUB. [EXEMPLO] Complete com a descrição oficial.</p>
+          </article>
+          <article class="card item" data-category="participar" data-keywords="cartão explicativo como participar passos">
+            <img class="card__img" src="assets/img/card-2.svg" width="800" height="450" loading="lazy" alt="Ilustração em estilo de planta técnica: quatro degraus de altura crescente com uma linha amarela subindo.">
+            <p class="badge">Cartão explicativo</p>
+            <h4>Como participar</h4>
+            <p>São três passos: acompanhar, aparecer nos eventos e falar com a diretoria. [EXEMPLO] Ajuste ao processo real de ingresso.</p>
+            <a class="link" href="#participar">Ver os passos</a>
+          </article>
+          <article class="card item" data-category="participar" data-keywords="cartão explicativo benefícios vantagens">
+            <img class="card__img" src="assets/img/card-3.svg" width="800" height="450" loading="lazy" alt="Ilustração em estilo de planta técnica: gráfico de barras crescentes com a última barra em amarelo.">
+            <p class="badge">Cartão explicativo</p>
+            <h4>Benefícios</h4>
+            <p>[EXEMPLO] Liste aqui os benefícios reais de participar do centro acadêmico.</p>
+            <a class="link" href="#contato">Falar com o CATECH</a>
+          </article>
+        </div>
+
       </div>
     </section>
 
@@ -195,19 +214,19 @@
           <h2 id="titulo-projetos">O que o centro acadêmico faz</h2>
         </div>
         <div class="stories">
-          <article class="story story--lead item" data-category="projetos" data-keywords="projeto extensão destaque">
-            <figure class="photo" style="--ratio:16/9"><div class="ph" role="img" aria-label="Espaço reservado para foto do projeto principal"><span>Foto do projeto · a substituir</span></div></figure>
+          <article class="story story--lead card item" data-category="projetos" data-keywords="projeto extensão destaque">
+            <img class="card__img" src="assets/img/slide-2.svg" width="800" height="450" loading="lazy" alt="Ilustração em estilo de planta técnica: três engrenagens e uma régua.">
             <p class="badge">Projeto em destaque · [EXEMPLO]</p>
             <h3>[EXEMPLO] Nome do projeto principal</h3>
             <p>[EXEMPLO] Descrição curta: o que é, para quem e como estudantes participam.</p>
           </article>
           <div class="stories__side">
-          <article class="story story--b item" data-category="projetos" data-keywords="projeto pesquisa">
+          <article class="story story--b card item" data-category="projetos" data-keywords="projeto pesquisa">
             <p class="badge">Projeto · [EXEMPLO]</p>
             <h3>[EXEMPLO] Nome do projeto B</h3>
             <p>[EXEMPLO] Descrição curta do projeto.</p>
           </article>
-          <article class="story story--c item" data-category="projetos" data-keywords="extensão comunidade">
+          <article class="story story--c card item" data-category="projetos" data-keywords="extensão comunidade">
             <p class="badge">Extensão · [EXEMPLO]</p>
             <h3>[EXEMPLO] Nome do projeto C</h3>
             <p>[EXEMPLO] Descrição curta do projeto.</p>

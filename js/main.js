@@ -13,7 +13,7 @@
   var btn = document.getElementById('menu-toggle');
   var menu = document.getElementById('menu-principal');
   if (btn && menu) {
-    var desktop = window.matchMedia('(min-width: 56rem)');
+    var desktop = window.matchMedia('(min-width: 72rem)');
 
     // No desktop o menu fica em linha no cabeçalho; no celular é uma folha em tela cheia.
     function syncMenu() {
