@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro (página oculta) – CATECH</title>
+  <!-- Página oculta: sem link no site e pedindo aos buscadores para não indexar.
+       Atenção: isso NÃO é segurança, qualquer pessoa com o endereço consegue abrir. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/a11y.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="masthead" id="topo">
+    <div class="container masthead__bar">
+      <a class="brand" href="index.html" aria-label="CATECH – página inicial">
+        <span class="stamp">
+          <img src="assets/img/logo-pato.png" width="64" height="64" alt="Mascote do CATECH: pato preto com coroa amarela e bico laranja"
+               onerror="this.onerror=null;this.src='assets/img/placeholder-pato.svg'">
+        </span>
+        <span class="brand__word">CATECH</span>
+      </a>
+      <button class="a11y-btn" id="a11y-toggle" type="button" aria-expanded="false" aria-controls="painel-a11y">
+        <span class="a11y-btn__short" aria-hidden="true">Aa</span><span class="a11y-btn__long">Acessibilidade</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="section">
+    <div class="container">
+      <p class="label">Página oculta · uso interno</p>
+      <h1 style="font-size:clamp(2.2rem,1rem + 5vw,4.5rem)">Registro</h1>
+      <p class="lede">Cadastre pessoas aqui. Os dados ficam <strong>só neste navegador</strong> (localStorage): não vão para nenhum servidor e não aparecem em outros computadores. Exporte em CSV para guardar.</p>
+      <p class="cover__note">Não registre dados sensíveis (senhas, documentos). Este é um banco de dados de demonstração.</p>
+
+      <div class="reg-grid">
+        <form class="form" id="form-registro" novalidate>
+          <h2 style="font-size:1.6rem">Novo registro</h2>
+          <div class="field">
+            <label for="r-nome">Nome</label>
+            <input class="input" id="r-nome" name="nome" type="text" autocomplete="off" required aria-describedby="r-nome-erro">
+            <p class="error-msg" id="r-nome-erro" hidden></p>
+          </div>
+          <div class="field">
+            <label for="r-email">E-mail</label>
+            <input class="input" id="r-email" name="email" type="email" autocomplete="off" required aria-describedby="r-email-erro">
+            <p class="error-msg" id="r-email-erro" hidden></p>
+          </div>
+          <div class="field">
+            <label for="r-curso">Curso</label>
+            <input class="input" id="r-curso" name="curso" type="text" autocomplete="off" required aria-describedby="r-curso-erro">
+            <p class="error-msg" id="r-curso-erro" hidden></p>
+          </div>
+          <div class="form-feedback" id="registro-feedback" role="status" aria-live="polite"></div>
+          <button class="btn btn--mark" type="submit">Registrar</button>
+        </form>
+
+        <section aria-labelledby="titulo-lista">
+          <h2 id="titulo-lista" style="font-size:1.6rem">Registros <span class="label" id="contagem">(0)</span></h2>
+          <div class="reg-actions">
+            <button class="btn btn--ghost" type="button" id="exportar">Exportar CSV</button>
+            <button class="btn btn--ghost" type="button" id="limpar">Apagar todos</button>
+          </div>
+          <p class="status" id="vazio">Nenhum registro ainda.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Tabela de registros (role para os lados no celular)">
+            <table class="reg-table" id="tabela" hidden>
+              <thead><tr><th scope="col">Nome</th><th scope="col">E-mail</th><th scope="col">Curso</th><th scope="col">Data</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead>
+              <tbody id="corpo"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="colophon">
+    <div class="container">
+      <p class="colophon__bottom" style="border:0;margin:0;padding:0"><span>© <span id="ano">2026</span> · Protótipo acadêmico, não é o site oficial do CATECH</span><a href="index.html">Início</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/registro.js" defer></script>
+</body>
+</html>

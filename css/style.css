@@ -451,3 +451,13 @@ textarea.input { min-height: 8rem; resize: vertical; }
   .a11y-panel { left: auto; right: 0; width: 22rem; }
 
 }
+
+/* Página oculta de registro (registro.html) */
+.reg-grid { display: grid; gap: 2.5rem; margin-top: 2rem; }
+.reg-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--ink); }
+.reg-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.reg-table th, .reg-table td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid var(--soft-rule); vertical-align: middle; }
+.reg-table th { font: 600 .7rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); border-bottom: 2px solid var(--ink); }
+.reg-table td .btn { padding: .25rem .7rem; font-size: .75rem; }
+@media (min-width: 72rem) { .reg-grid { grid-template-columns: 5fr 7fr; gap: 4rem; } }
