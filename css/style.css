@@ -466,3 +466,6 @@ textarea.input { min-height: 8rem; resize: vertical; }
 .cover__mascot { aspect-ratio: var(--ratio, 4 / 5); background: #0b52b8; border: 1px solid var(--ink); display: grid; place-items: center; padding: 8%; }
 .cover__mascot img { width: min(100%, 26rem); height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 50%; background: #fff; border: 6px solid var(--yellow); }
 :root[data-contrast="high"] .cover__mascot { background: #000; }
+
+/* Login: chamada para cadastro */
+.signup-cta { margin-top: .5rem; padding-top: 1.25rem; border-top: 1px solid var(--ink); display: grid; gap: .6rem; justify-items: start; }

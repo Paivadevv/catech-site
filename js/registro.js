@@ -1,7 +1,8 @@
 /* ==========================================================================
-   registro.js — "banco de dados" simples da página oculta registro.html
+   registro.js — cadastro de membros e "banco de dados" simples (registro.html)
    Guarda uma lista de registros em localStorage (só neste navegador).
-   Operações: criar, listar, apagar um, apagar todos e exportar CSV.
+   Operações: criar (com senha em hash), listar, apagar um, apagar todos e CSV.
+   Se a página foi aberta com ?voltar=login, depois do cadastro volta ao login.
    ========================================================================== */
 (function () {
   'use strict';
@@ -15,6 +16,8 @@
   var corpo = document.getElementById('corpo');
   var vazio = document.getElementById('vazio');
   var contagem = document.getElementById('contagem');
+  var btnRegistrar = document.getElementById('btn-registrar');
+  var voltarAoLogin = new URLSearchParams(location.search).get('voltar') === 'login';
 
   /* ---------- "banco": ler e gravar a lista ---------- */
   function ler() {
@@ -33,9 +36,14 @@
       if (!v.trim()) return 'Informe o e-mail.';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())) return 'Digite um e-mail válido, como nome@exemplo.com.';
       var igual = lista.some(function (r) { return r.email.toLowerCase() === v.trim().toLowerCase(); });
-      return igual ? 'Este e-mail já está registrado.' : '';
+      return igual ? 'Este e-mail já está cadastrado. Use a página de login.' : '';
     },
-    curso: function (v) { return v.trim() ? '' : 'Informe o curso.'; }
+    curso: function (v) { return v.trim() ? '' : 'Informe o curso.'; },
+    senha: function (v) { return v.length < 8 ? 'A senha precisa ter pelo menos 8 caracteres.' : ''; },
+    confirmar: function (v) {
+      if (!v) return 'Repita a senha.';
+      return v !== form.elements.senha.value ? 'As senhas não são iguais.' : '';
+    }
   };
   function mostrarErro(input, msg) {
     var out = document.getElementById(input.id + '-erro');
@@ -74,7 +82,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var lista = ler(), primeiro = null;
-    ['nome', 'email', 'curso'].forEach(function (campo) {
+    ['nome', 'email', 'curso', 'senha', 'confirmar'].forEach(function (campo) {
       var input = form.elements[campo];
       var msg = regras[campo](input.value, lista);
       mostrarErro(input, msg);
@@ -82,18 +90,39 @@
     });
     if (primeiro) { aviso('Corrija os campos destacados.', 'error'); primeiro.focus(); return; }
 
-    lista.push({
-      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      nome: form.nome.value.trim(),
-      email: form.email.value.trim(),
-      curso: form.curso.value.trim(),
-      criadoEm: new Date().toISOString()
+    btnRegistrar.disabled = true;                  // evita envio duplo
+    var salt = CatechSenha.novoSalt();
+    CatechSenha.hash(salt, form.senha.value).then(function (hash) {
+      var registro = {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        nome: form.nome.value.trim(),
+        email: form.email.value.trim(),
+        curso: form.curso.value.trim(),
+        salt: salt, hash: hash,                    // a senha em si nunca é guardada
+        criadoEm: new Date().toISOString()
+      };
+      lista.push(registro);
+      if (!gravar(lista)) { aviso('Não foi possível salvar (armazenamento bloqueado ou cheio).', 'error'); btnRegistrar.disabled = false; return; }
+      form.reset();
+      desenhar();
+
+      if (voltarAoLogin) {
+        // E-mail vai por sessionStorage (e não pela URL) para preencher o login
+        try { sessionStorage.setItem('catech-prefill-email', registro.email); } catch (err) { /* ignora */ }
+        aviso('Cadastro concluído! Voltando para o login…', 'success');
+        var a = document.createElement('a');
+        a.href = 'login.html?cadastro=ok'; a.textContent = ' Ir para o login agora';
+        feedback.appendChild(a);
+        setTimeout(function () { location.href = 'login.html?cadastro=ok'; }, 2500);
+      } else {
+        aviso('Cadastrado! Total: ' + lista.length + '.', 'success');
+        btnRegistrar.disabled = false;
+        form.nome.focus();
+      }
+    }).catch(function () {
+      aviso('Este navegador não permite proteger a senha (precisa de https ou localhost). Tente em outro navegador.', 'error');
+      btnRegistrar.disabled = false;
     });
-    if (!gravar(lista)) { aviso('Não foi possível salvar (armazenamento bloqueado ou cheio).', 'error'); return; }
-    form.reset();
-    aviso('Registrado! Total: ' + lista.length + '.', 'success');
-    desenhar();
-    form.nome.focus();
   });
 
   /* ---------- apagar ---------- */
@@ -111,7 +140,7 @@
     desenhar();
   });
 
-  /* ---------- exportar CSV ---------- */
+  /* ---------- exportar CSV (sem senha nem hash) ---------- */
   function celula(v) {
     v = String(v);
     if (/^[=+\-@]/.test(v)) v = "'" + v;           // evita fórmulas ao abrir no Excel

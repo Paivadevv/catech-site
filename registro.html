@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Registro (página oculta) – CATECH</title>
+  <title>Cadastro de membros – CATECH</title>
   <!-- Página oculta: sem link no site e pedindo aos buscadores para não indexar.
        Atenção: isso NÃO é segurança, qualquer pessoa com o endereço consegue abrir. -->
   <meta name="robots" content="noindex, nofollow">
@@ -33,13 +33,13 @@
 
   <main id="conteudo" class="section">
     <div class="container">
-      <p class="label">Página oculta · uso interno</p>
-      <h1 style="font-size:clamp(2.2rem,1rem + 5vw,4.5rem)">Registro</h1>
-      <p class="lede">Cadastre pessoas aqui. Os dados ficam <strong>só neste navegador</strong> (localStorage): não vão para nenhum servidor e não aparecem em outros computadores. Exporte em CSV para guardar.</p>
-      <p class="cover__note">Não registre dados sensíveis (senhas, documentos). Este é um banco de dados de demonstração.</p>
+      <p class="label">Página sem link no site · demonstração</p>
+      <h1 style="font-size:clamp(2.2rem,1rem + 5vw,4.5rem)">Cadastro</h1>
+      <p class="lede">Cadastre-se como membro e depois entre pela página de login. Os dados ficam <strong>só neste navegador</strong> (localStorage): não vão para nenhum servidor, então o login funciona apenas neste mesmo navegador. Exporte em CSV para guardar.</p>
+      <p class="cover__note">A senha é guardada apenas como hash (nunca em texto), mas isto é uma demonstração, não um sistema de segurança real. Use uma senha que você não usa em outros lugares e não registre documentos.</p>
 
       <div class="reg-grid">
-        <form class="form" id="form-registro" novalidate>
+        <form class="form" id="form-registro" method="post" action="#" onsubmit="return false" novalidate>
           <h2 style="font-size:1.6rem">Novo registro</h2>
           <div class="field">
             <label for="r-nome">Nome</label>
@@ -56,8 +56,20 @@
             <input class="input" id="r-curso" name="curso" type="text" autocomplete="off" required aria-describedby="r-curso-erro">
             <p class="error-msg" id="r-curso-erro" hidden></p>
           </div>
+          <div class="field">
+            <label for="r-senha">Senha</label>
+            <input class="input" id="r-senha" name="senha" type="password" autocomplete="new-password" required aria-describedby="r-senha-hint r-senha-erro">
+            <span class="hint" id="r-senha-hint">Mínimo de 8 caracteres.</span>
+            <p class="error-msg" id="r-senha-erro" hidden></p>
+          </div>
+          <div class="field">
+            <label for="r-confirmar">Confirmar senha</label>
+            <input class="input" id="r-confirmar" name="confirmar" type="password" autocomplete="new-password" required aria-describedby="r-confirmar-erro">
+            <p class="error-msg" id="r-confirmar-erro" hidden></p>
+          </div>
           <div class="form-feedback" id="registro-feedback" role="status" aria-live="polite"></div>
-          <button class="btn btn--mark" type="submit">Registrar</button>
+          <button class="btn btn--mark" type="submit" id="btn-registrar">Registrar</button>
+          <p style="margin:0"><a class="link" href="login.html">Já tem cadastro? Entrar</a></p>
         </form>
 
         <section aria-labelledby="titulo-lista">
@@ -85,6 +97,7 @@
   </footer>
 
   <script src="js/main.js" defer></script>
+  <script src="js/senha.js" defer></script>
   <script src="js/registro.js" defer></script>
 </body>
 </html>
